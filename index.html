@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pocket Wiener Dog</title>
+
+<style>
+
+body{
+background:#ffe8ef;
+font-family:Arial;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:30px;
+box-shadow:0 20px 40px rgba(0,0,0,0.1);
+text-align:center;
+width:700px;
+position:relative;
+overflow:hidden;
+}
+
+h1{
+color:#ff4f7a;
+}
+
+.subtitle{
+color:#ff7a9c;
+margin-bottom:60px;
+}
+
+/* message bubble */
+
+.message{
+position:absolute;
+top:120px;
+left:50%;
+transform:translateX(-50%);
+background:#ffd7e2;
+padding:10px 20px;
+border-radius:20px;
+font-weight:bold;
+color:#b03155;
+}
+
+/* dog area */
+
+.dog-area{
+height:200px;
+position:relative;
+overflow:hidden;
+}
+
+/* dog container that moves */
+
+.dog{
+display:flex;
+align-items:center;
+position:absolute;
+left:0;
+bottom:40px;
+transition:left 2s linear;
+}
+
+/* tail */
+
+.tail{
+width:40px;
+height:12px;
+background:#7a3f13;
+border-radius:10px;
+margin-right:5px;
+transform-origin:right center;
+}
+
+.wag{
+animation:wag .3s infinite alternate;
+}
+
+@keyframes wag{
+from{transform:rotate(-25deg)}
+to{transform:rotate(25deg)}
+}
+
+/* body */
+
+.body{
+height:60px;
+width:120px;
+background:#a35a2c;
+border-radius:40px;
+transition:width .4s ease;
+position:relative;
+}
+
+/* legs */
+
+.leg{
+width:12px;
+height:40px;
+background:#7a3f13;
+position:absolute;
+bottom:-30px;
+border-radius:10px;
+}
+
+.leg1{left:20px}
+.leg2{left:60px}
+.leg3{right:60px}
+.leg4{right:20px}
+
+/* collar */
+
+.collar{
+position:absolute;
+right:-5px;
+top:-5px;
+width:10px;
+height:70px;
+background:#ff4f7a;
+border-radius:10px;
+}
+
+.tag{
+position:absolute;
+bottom:-10px;
+left:-8px;
+width:16px;
+height:16px;
+background:gold;
+border-radius:50%;
+}
+
+/* head */
+
+.head{
+width:70px;
+height:70px;
+background:#a35a2c;
+border-radius:40px;
+margin-left:-5px;
+position:relative;
+}
+
+.ear{
+position:absolute;
+left:5px;
+top:20px;
+width:20px;
+height:40px;
+background:#7a3f13;
+border-radius:20px;
+}
+
+.snout{
+position:absolute;
+right:-35px;
+bottom:10px;
+width:40px;
+height:25px;
+background:#a35a2c;
+border-radius:20px;
+}
+
+.nose{
+position:absolute;
+right:-38px;
+bottom:18px;
+width:10px;
+height:10px;
+background:black;
+border-radius:50%;
+}
+
+.eye{
+position:absolute;
+right:20px;
+top:20px;
+width:8px;
+height:8px;
+background:black;
+border-radius:50%;
+}
+
+/* buttons */
+
+.controls{
+margin-top:30px;
+}
+
+button{
+border:none;
+padding:14px 28px;
+font-size:16px;
+border-radius:30px;
+margin:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.pet{
+background:#ff4f7a;
+color:white;
+}
+
+.feed{
+background:#f2a533;
+color:white;
+}
+
+/* hearts */
+
+.heart{
+position:absolute;
+font-size:24px;
+animation:float 2s forwards;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1}
+100%{transform:translateY(-150px);opacity:0}
+}
+
+/* bone */
+
+.bone{
+position:absolute;
+font-size:24px;
+animation:drop 1s forwards;
+}
+
+@keyframes drop{
+0%{transform:translateY(-120px)}
+100%{transform:translateY(20px);opacity:0}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>For My Girlfriend ❤️</h1>
+<div class="subtitle">A little pocket wiener dog to keep you company.</div>
+
+<div id="message" class="message">
+Hi! I'm your puppy!
+</div>
+
+<div class="dog-area">
+
+<div id="dog" class="dog">
+
+<div id="tail" class="tail"></div>
+
+<div id="body" class="body">
+
+<div class="leg leg1"></div>
+<div class="leg leg2"></div>
+<div class="leg leg3"></div>
+<div class="leg leg4"></div>
+
+<div class="collar">
+<div class="tag"></div>
+</div>
+
+</div>
+
+<div class="head">
+<div class="ear"></div>
+<div class="eye"></div>
+<div class="snout"></div>
+<div class="nose"></div>
+</div>
+
+</div>
+
+</div>
+
+<div class="controls">
+<button class="pet" onclick="petDog()">❤️ Pet Him</button>
+<button class="feed" onclick="feedDog()">🦴 Feed Him</button>
+</div>
+
+</div>
+
+<script>
+
+const petMessages=[
+"I love you!",
+"You make my tail wag!",
+"More pets please!",
+"*happy wiener noises*"
+]
+
+const feedMessages=[
+"Yum! I'm getting longer!",
+"Chimken!!",
+"Delicious!"
+]
+
+const idleMessages=[
+"Hi mom!",
+"Waiting for pets...",
+"Do you have treats?"
+]
+
+let dog=document.getElementById("dog")
+let body=document.getElementById("body")
+let tail=document.getElementById("tail")
+let message=document.getElementById("message")
+
+let length=120
+let position=0
+let maxLength=420
+let lastAction=Date.now()
+
+function random(arr){
+return arr[Math.floor(Math.random()*arr.length)]
+}
+
+function wagTail(){
+tail.classList.add("wag")
+setTimeout(()=>tail.classList.remove("wag"),2000)
+}
+
+function moveDog(){
+
+position+=120
+
+if(position>500){
+position=0
+}
+
+dog.style.left=position+"px"
+}
+
+function spawnHeart(){
+
+let heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="❤️"
+
+heart.style.left="50%"
+heart.style.top="240px"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>heart.remove(),2000)
+}
+
+function spawnBone(){
+
+let bone=document.createElement("div")
+bone.className="bone"
+bone.innerHTML="🦴"
+
+bone.style.left="55%"
+bone.style.top="220px"
+
+document.body.appendChild(bone)
+
+setTimeout(()=>bone.remove(),1000)
+}
+
+function petDog(){
+
+lastAction=Date.now()
+
+message.innerText=random(petMessages)
+
+spawnHeart()
+
+wagTail()
+
+moveDog()
+}
+
+function feedDog(){
+
+lastAction=Date.now()
+
+spawnBone()
+
+wagTail()
+
+if(length<maxLength){
+length+=25
+body.style.width=length+"px"
+}
+
+moveDog()
+
+message.innerText=random(feedMessages)
+}
+
+setInterval(()=>{
+
+if(Date.now()-lastAction>8000){
+
+wagTail()
+
+moveDog()
+
+message.innerText=random(idleMessages)
+
+}
+
+},9000)
+
+</script>
+
+</body>
+</html>
